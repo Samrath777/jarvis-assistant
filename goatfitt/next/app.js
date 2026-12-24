@@ -164,7 +164,9 @@ if (window.WebGLRenderingContext && window.ResizeObserver) {
     gl = api;
     gl.egg?.eggs(egg.w, egg.y);
     gl.bar?.day(Number(day.value));
-  }).catch(() => document.documentElement.classList.remove('gl'));
+  }).then(() => { $('copied').textContent = '3D running'; }).catch((e) => { document.documentElement.classList.remove('gl'); $('copied').textContent = '3D error: ' + e + ' ' + (e && e.stack || '').slice(0, 400); });
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
 }
 }
+const probe = (k) => { try { const c = document.createElement('canvas').getContext(k); return c ? c.getParameter(c.VERSION) : 'none'; } catch (e) { return String(e); } };
+document.querySelector('.note').textContent = 'gl2 ' + probe('webgl2') + ' / gl1 ' + probe('webgl') + ' / ctx ' + !!window.WebGLRenderingContext + ' / still ' + matchMedia('(prefers-reduced-motion: reduce)').matches;
