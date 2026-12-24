@@ -121,7 +121,7 @@ h3 { font-size: var(--mid); font-weight: 700; font-stretch: 85%; line-height: 1.
 .tally b { font-size: clamp(5rem, 11vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: 0.72; min-width: 0.52em; padding-top: 0.06em; font-variant-numeric: tabular-nums; transform-origin: 50% 100%; }
 .tally b.pop { animation: pop 220ms var(--out); }
 @keyframes pop { from { transform: scale(1.22); } }
-.tally span { font-weight: 600; line-height: 1.25; width: 8.5rem; }
+.tally span { text-wrap: balance; font-weight: 600; line-height: 1.25; width: 8.5rem; }
 
 /* Workout days */
 .days { background: var(--ink); color: var(--chalk); padding-block: var(--s9) var(--s8); }
@@ -219,7 +219,7 @@ tbody th { font-weight: 600; }
 .ranks li:nth-child(6) { font-size: clamp(9rem, 38vw, 36rem); line-height: 0.74; margin-top: 0.1em; color: var(--lime); text-align: right; letter-spacing: -0.03em; }
 
 /* Soon */
-.soon { background: var(--chalk); padding-block: var(--s9); }
+.soon { background: var(--blue); padding-block: var(--s9); }
 .soon .two { align-items: center; }
 .soon img { width: 100%; max-width: 32rem; justify-self: start; transform: rotate(-4deg); }
 .soon p { margin-top: var(--s5); max-width: 42ch; font-size: 1.1875rem; }
