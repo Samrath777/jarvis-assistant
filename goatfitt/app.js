@@ -5,6 +5,7 @@ const buzz = (ms) => { try { navigator.vibrate?.(ms); } catch {} };
 
 // Photos move on their own once, so people see they can: up, down, up, down. Then they wait for a tap.
 const still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gl = {};                                  // the 3D stages, once they are running
 const moving = new Map();
 const stop = (el) => { clearInterval(moving.get(el)); moving.delete(el); };
 const demo = (el) => {
@@ -33,6 +34,8 @@ $('rep').addEventListener('click', () => {
   $('count').classList.remove('pop');
   void $('count').offsetWidth;
   $('count').classList.add('pop');
+  gl.medal?.poke();
+  gl.medal?.wake();
   $('plate').classList.add('up');
   buzz(12);
   clearTimeout(timer);
@@ -44,6 +47,7 @@ $('rep').addEventListener('click', () => {
 });
 
 // Workout days
+const turn = (el) => { if (still) return; el.classList.remove('turn'); void el.offsetWidth; el.classList.add('turn'); };
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const open = (tab, focus) => {
   for (const t of tabs) {
@@ -55,7 +59,7 @@ const open = (tab, focus) => {
   if (focus) tab.focus();
 };
 tabs.forEach((t, i) => {
-  t.addEventListener('click', () => { open(t); demo($(t.getAttribute('aria-controls')).querySelector('.flip')); });
+  t.addEventListener('click', () => { open(t); turn($(t.getAttribute('aria-controls')).querySelector('.flip')); demo($(t.getAttribute('aria-controls')).querySelector('.flip')); });
   t.addEventListener('keydown', (e) => {
     const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
     if (to === undefined) return;
@@ -81,6 +85,8 @@ for (const b of document.querySelectorAll('.step button')) {
     egg[k] = Math.min(6, Math.max(0, egg[k] + Number(b.dataset.n)));
     $(k).textContent = egg[k];
     $('kcal').textContent = 184 + egg.w * 17 + egg.y * 55;
+    gl.egg?.eggs(egg.w, egg.y);
+    gl.egg?.wake();
     for (const x of document.querySelectorAll(`[data-t=${k}]`)) x.disabled = egg[k] === (x.dataset.n < 0 ? 0 : 6);
   });
 }
@@ -99,6 +105,8 @@ document.querySelector('.ticks').innerHTML = Array.from({ length: 30 }, (_, i) =
 const show = () => {
   const d = Number(day.value);
   $('dn').textContent = d;
+  gl.bar?.day(d);
+  gl.bar?.wake();
   $('c1').textContent = 10 + (d - 1) * 2;
   $('c2').textContent = 20 + (d - 1) * 5;
   $('c3').textContent = `${30 + (Math.min(d, 21) - 1) * 5} s`;
@@ -117,4 +125,46 @@ $('copy').addEventListener('click', async () => {
     $('copied').textContent = link;
   }
 });
+
+// Scroll and pointer tilt for the printed sheets, and the ranks climbing in one after another
+if (!still) {
+  const sheets = [...document.querySelectorAll('.flip, .soon img')];
+  const climb = [...document.querySelectorAll('.ranks li')].slice(0, 5);
+  const hill = document.querySelector('.ranks ol');
+  let queued = false;
+  const move = () => {
+    queued = false;
+    const vh = innerHeight;
+    for (const el of sheets) {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.bottom > -100 && r.top < vh + 100) el.style.setProperty('--rx', (Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)) * -26).toFixed(2));
+    }
+    climb.forEach((li, i) => {
+      const from = Math.max(0, Math.min(1, (vh * 0.98 - hill.getBoundingClientRect().top - li.offsetTop + hill.offsetTop) / (vh * 0.34)));
+      li.style.transform = `translate3d(${((1 - from) ** 2 * (-18 - i * 9)).toFixed(2)}vw, 0, 0)`;
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(move); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  queue();
+  for (const el of sheets) {
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 22).toFixed(2));
+    });
+    el.addEventListener('pointerleave', () => el.style.setProperty('--ry', 0));
+  }
+}
+
+// The 3D loads after the page is ready. If it can't run, the page stays as it is.
+if (window.WebGLRenderingContext && window.ResizeObserver) {
+  const load = () => import('./scene.js?v=5').then((m) => m.start()).then((api) => {
+    gl = api;
+    gl.egg?.eggs(egg.w, egg.y);
+    gl.bar?.day(Number(day.value));
+  }).catch(() => document.documentElement.classList.remove('gl'));
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+}
 }

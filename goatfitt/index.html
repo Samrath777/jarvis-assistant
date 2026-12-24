@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://samrath777.github.io/jarvis-assistant/goatfitt/">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -46,6 +46,7 @@
 <img class="b" src="img/pullup-1.webp" alt="" width="1100" height="1194">
 <p class="tally"><b id="count">0</b><span id="say" role="status">Pull-ups, 4 sets of 6</span></p>
 </div>
+<canvas class="medal" data-stage="medal" aria-hidden="true"></canvas>
 </section>
 
 <section class="days" id="workouts">
@@ -227,6 +228,7 @@
 <div class="egg">
 <h2>Dal, dosa, bread egg, all counted</h2>
 <p>This is one bread egg. Change the eggs and the calories follow, same as in the app.</p>
+<canvas class="toast" data-stage="egg" aria-hidden="true"></canvas>
 <p class="kcal"><output id="kcal" for="w y">328</output> <span>kcal</span></p>
 <ul class="parts">
 <li><span id="lw">Egg whites</span><span class="step"><button type="button" data-t="w" data-n="-1" aria-label="One egg white less">−</button><b id="w">2</b><button type="button" data-t="w" data-n="1" aria-label="One egg white more">+</button></span></li>
@@ -266,6 +268,7 @@
 <section class="ruler" id="challenges">
 <div class="wrap">
 <h2>Slide to the day you’d quit</h2>
+<canvas class="bar" data-stage="bar" aria-hidden="true"></canvas>
 <div class="slide">
 <label for="day">Day <output id="dn" for="day">1</output> of the challenge</label>
 <input type="range" id="day" min="1" max="30" value="1" step="1">
@@ -294,7 +297,7 @@
 <li>Ridge runner</li>
 <li>Peak hunter</li>
 <li>Mountain king</li>
-<li>GOAT</li>
+<li><span>GOAT</span><canvas class="peak" data-stage="word" aria-hidden="true"></canvas></li>
 </ol>
 </div>
 </section>
@@ -321,6 +324,6 @@
 </div>
 </div>
 </footer>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

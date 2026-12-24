@@ -221,7 +221,7 @@ tbody th { font-weight: 600; }
 /* Soon */
 .soon { background: var(--blue); padding-block: var(--s9); }
 .soon .two { align-items: center; }
-.soon img { width: 100%; max-width: 32rem; justify-self: start; transform: rotate(-4deg); }
+.soon img { width: 100%; max-width: 32rem; justify-self: start; }
 .soon p { margin-top: var(--s5); max-width: 42ch; font-size: 1.1875rem; }
 .soon .btn { margin-top: var(--s6); }
 .soon .done { min-height: 1.75rem; margin-top: var(--s3); font-size: 1.0625rem; overflow-wrap: break-word; }
@@ -231,6 +231,26 @@ footer .wrap { display: flex; align-items: center; gap: var(--s6); }
 footer img { flex: none; width: 7rem; }
 footer p + p { margin-top: var(--s2); }
 footer p { max-width: 75ch; }
+
+/* 3D. The canvases stay out of the page until the 3D code is running, so without it nothing is missing */
+canvas[data-stage] { display: none; touch-action: pan-y; cursor: grab; }
+canvas[data-stage]:active { cursor: grabbing; }
+.gl canvas[data-stage] { display: block; }
+.hero { position: relative; }
+.medal { position: absolute; z-index: 1; right: max(1.25rem, 2vw); bottom: -4.5rem; width: clamp(12rem, 21vw, 24rem); aspect-ratio: 1; }
+.toast { width: 100%; max-width: 34rem; aspect-ratio: 1.4; margin-top: var(--s5); }
+.gl .egg .kcal { margin-top: var(--s5); }
+.bar { width: 100%; aspect-ratio: 3.4; margin-top: var(--s5); }
+.gl .slide { margin-top: var(--s5); }
+.gl .ranks li:nth-child(6) { position: relative; margin-top: var(--s5); font-size: 1rem; line-height: 1; }
+.gl .ranks li:nth-child(6) span { position: absolute; left: 0; top: 0; opacity: 0; }
+.peak { width: 100%; aspect-ratio: 2.1; }
+
+/* Printed sheets that turn as you scroll, point or switch days */
+.flip, .soon img { transform: perspective(70rem) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg)) rotateZ(var(--rz, 0deg)); }
+.soon img { --rz: -4deg; }
+.flip.turn { animation: turn 520ms var(--out); }
+@keyframes turn { from { transform: perspective(70rem) rotateY(-88deg) scale(0.92); } }
 
 @media (max-width: 64rem) {
   .board { grid-template-columns: minmax(0, 1fr); gap: var(--s6); margin-top: var(--s7); }
@@ -251,6 +271,8 @@ footer p { max-width: 75ch; }
   .days, .ruler, .soon { padding-block: var(--s8); }
   .food { padding-block: var(--s8); }
   .ranks { padding-top: var(--s8); }
+  .medal { width: 36vw; max-width: 15rem; right: 0.5rem; bottom: -3.75rem; }
+  .bar { aspect-ratio: 2.7; }
   .list { min-height: 0; }
   .ruler dl { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .ruler dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--s4); }
@@ -266,5 +288,6 @@ footer p { max-width: 75ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .flip.turn { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
