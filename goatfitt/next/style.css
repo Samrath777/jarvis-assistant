@@ -271,7 +271,7 @@ canvas[data-stage]:active { cursor: grabbing; }
   .days, .ruler, .soon { padding-block: var(--s8); }
   .food { padding-block: var(--s8); }
   .ranks { padding-top: var(--s8); }
-  .medal { width: 42vw; max-width: 15rem; right: 0.75rem; bottom: -3rem; }
+  .medal { width: 36vw; max-width: 15rem; right: 0.5rem; bottom: -3.75rem; }
   .bar { aspect-ratio: 2.7; }
   .list { min-height: 0; }
   .ruler dl { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }

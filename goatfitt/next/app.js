@@ -180,3 +180,4 @@ addEventListener('load', () => setTimeout(() => {
   }
   let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else document.querySelector('.note').textContent = Math.round(n / 2) + ' frames a second'; }; f();
 }, 1500));
+{ const p = new URLSearchParams(location.search).get('only'); if (p) for (const s of document.querySelectorAll('main > section, header, footer')) if (!s.matches(p)) s.style.display = 'none'; }
