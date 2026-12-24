@@ -170,3 +170,13 @@ if (window.WebGLRenderingContext && window.ResizeObserver) {
 }
 const probe = (k) => { try { const c = document.createElement('canvas').getContext(k); return c ? c.getParameter(c.VERSION) : 'none'; } catch (e) { return String(e); } };
 document.querySelector('.note').textContent = 'gl2 ' + probe('webgl2') + ' / gl1 ' + probe('webgl') + ' / ctx ' + !!window.WebGLRenderingContext + ' / still ' + matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('load', () => setTimeout(() => {
+  const p = new URLSearchParams(location.search);
+  const el = p.get('at') && document.querySelector(p.get('at'));
+  if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * Number(p.get('h') || 0.2), behavior: 'instant' });
+  if (p.get('act')) {
+    for (const s of ['[data-t=w][data-n="1"]', '[data-t=w][data-n="1"]', '[data-t=y][data-n="1"]', '#tab-legs', '#rep']) document.querySelector(s).click();
+    const d = document.getElementById('day'); d.value = 26; d.dispatchEvent(new Event('input'));
+  }
+  let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else document.querySelector('.note').textContent = Math.round(n / 2) + ' frames a second'; }; f();
+}, 1500));
